@@ -12,6 +12,7 @@ import Cart from "@/pages/Cart";
 import Wishlist from "@/pages/Wishlist";
 import Orders from "@/pages/Orders";
 import Profile from "@/pages/Profile";
+import AuthPage from "@/pages/AuthPage";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
