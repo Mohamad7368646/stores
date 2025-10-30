@@ -7,6 +7,12 @@ import { Input } from "@/components/ui/input";
 import { AuthContext } from "@/App";
 import ProductCard from "@/components/ProductCard";
 import HeroCarousel from "@/components/HeroCarousel";
+import SpecialOffers from "@/components/SpecialOffers";
+import BestSellers from "@/components/BestSellers";
+import Testimonials from "@/components/Testimonials";
+import InstagramFeed from "@/components/InstagramFeed";
+import Newsletter from "@/components/Newsletter";
+import WhyChooseUs from "@/components/WhyChooseUs";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
