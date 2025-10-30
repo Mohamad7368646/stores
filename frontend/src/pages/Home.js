@@ -151,6 +151,12 @@ const Home = () => {
       {/* Hero Carousel */}
       <HeroCarousel />
 
+      {/* Special Offers */}
+      <SpecialOffers />
+
+      {/* Why Choose Us */}
+      <WhyChooseUs />
+
       {/* Categories */}
       <section className="py-16 bg-white">
         <div className="container mx-auto px-4">
@@ -179,6 +185,9 @@ const Home = () => {
         </div>
       </section>
 
+      {/* Best Sellers */}
+      <BestSellers />
+
       {/* Featured Products */}
       <section className="py-16 bg-gray-50">
         <div className="container mx-auto px-4">
@@ -199,6 +208,15 @@ const Home = () => {
           </div>
         </div>
       </section>
+
+      {/* Testimonials */}
+      <Testimonials />
+
+      {/* Instagram Feed */}
+      <InstagramFeed />
+
+      {/* Newsletter */}
+      <Newsletter />
 
       {/* Footer */}
       <footer className="bg-gray-900 text-white py-12">
