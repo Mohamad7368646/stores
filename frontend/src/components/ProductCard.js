@@ -80,6 +80,18 @@ const ProductCard = ({ product, showBadge = false, onQuickView }) => {
         <div className={`absolute top-3 right-3 flex flex-col gap-2 transition-opacity duration-300 ${
           isHovered ? "opacity-100" : "opacity-0"
         }`}>
+          {onQuickView && (
+            <button
+              onClick={(e) => {
+                e.preventDefault();
+                onQuickView(product);
+              }}
+              className="bg-white rounded-full p-2 shadow-md hover:bg-pink-50 hover:text-pink-500 transition-colors"
+              data-testid="quick-view-button"
+            >
+              <Eye size={20} />
+            </button>
+          )}
           <button
             onClick={addToWishlist}
             className="bg-white rounded-full p-2 shadow-md hover:bg-pink-50 hover:text-pink-500 transition-colors"
