@@ -142,28 +142,8 @@ const Home = () => {
         </div>
       </header>
 
-      {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 py-20 overflow-hidden">
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto text-center">
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6" style={{fontFamily: 'Playfair Display, serif'}} data-testid="hero-title">
-              اكتشفي أناقتك الخاصة
-            </h1>
-            <p className="text-lg text-gray-600 mb-8" data-testid="hero-subtitle">
-              تسوقي أحدث صيحات الموضة من ملابس وأحذية وإكسسوارات بأفضل الأسعار
-            </p>
-            <Link to="/products">
-              <Button className="bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white text-lg px-8 py-6 rounded-full shadow-lg hover:shadow-xl transition-all" data-testid="shop-now-button">
-                تسوقي الآن
-              </Button>
-            </Link>
-          </div>
-        </div>
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-20 left-10 w-32 h-32 bg-pink-300 rounded-full opacity-20 blur-3xl"></div>
-          <div className="absolute bottom-20 right-10 w-40 h-40 bg-purple-300 rounded-full opacity-20 blur-3xl"></div>
-        </div>
-      </section>
+      {/* Hero Carousel */}
+      <HeroCarousel />
 
       {/* Categories */}
       <section className="py-16 bg-white">
