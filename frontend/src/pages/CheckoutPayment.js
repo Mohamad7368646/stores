@@ -81,7 +81,7 @@ const CheckoutPayment = () => {
     return true;
   };
 
-  const handleContinue = () => {
+  const handlePlaceOrder = async () => {
     if (!paymentMethod) {
       toast.error("الرجاء اختيار طريقة الدفع");
       return;
@@ -91,18 +91,50 @@ const CheckoutPayment = () => {
       return;
     }
 
-    // Save payment info
-    const paymentInfo = {
-      method: paymentMethod,
-      ...(paymentMethod === "card" && {
-        cardLastFour: cardNumber.slice(-4),
-        cardName
-      })
-    };
-    localStorage.setItem('paymentInfo', JSON.stringify(paymentInfo));
-    
-    toast.success("تم حفظ معلومات الدفع");
-    navigate('/checkout/review');
+    setLoading(true);
+
+    try {
+      // Simulate payment processing for card/paypal
+      if (paymentMethod === "card" || paymentMethod === "paypal") {
+        // Simulate payment processing delay
+        await new Promise(resolve => setTimeout(resolve, 2000));
+        toast.success("تمت عملية الدفع بنجاح");
+      }
+
+      // Prepare order data
+      const orderData = {
+        items: cart.items.map(item => ({
+          product_id: item.product.id,
+          quantity: item.quantity,
+          price: item.product.price
+        })),
+        total: parseFloat(calculateTotal()),
+        payment_method: paymentMethod,
+        shipping_address: shippingInfo,
+        status: paymentMethod === 'cod' ? 'pending' : 'paid'
+      };
+
+      // Create order
+      const response = await axios.post(`${API}/orders`, orderData, { withCredentials: true });
+
+      // Clear cart
+      await axios.delete(`${API}/cart`, { withCredentials: true });
+      
+      // Clear shipping info from localStorage
+      localStorage.removeItem('shippingInfo');
+      localStorage.removeItem('paymentInfo');
+
+      toast.success("تم إنشاء الطلب بنجاح!");
+      
+      // Navigate to order success page
+      navigate(`/order-success/${response.data.id}`);
+
+    } catch (error) {
+      console.error("Error creating order:", error);
+      toast.error("حدث خطأ أثناء إنشاء الطلب");
+    } finally {
+      setLoading(false);
+    }
   };
 
   const formatCardNumber = (value) => {
