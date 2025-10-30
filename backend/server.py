@@ -223,6 +223,140 @@ async def logout(response: Response, session_token: Optional[str] = Cookie(None)
     response.delete_cookie(key="session_token", path="/")
     return {"success": True}
 
+# Traditional Email/Password Auth
+@api_router.post("/auth/register", response_model=AuthResponse)
+async def register(request: RegisterRequest, response: Response):
+    try:
+        # Check if user already exists
+        existing_user = await db.users.find_one({"email": request.email})
+        if existing_user:
+            raise HTTPException(status_code=400, detail="Email already registered")
+        
+        # Hash password
+        hashed_password = get_password_hash(request.password)
+        
+        # Create new user
+        new_user = User(
+            email=request.email,
+            name=request.name,
+            password_hash=hashed_password,
+            loyalty_points=100  # Welcome bonus
+        )
+        
+        user_dict = new_user.model_dump()
+        user_dict['created_at'] = user_dict['created_at'].isoformat()
+        await db.users.insert_one(user_dict)
+        
+        # Create empty cart and wishlist
+        cart = Cart(user_id=new_user.id)
+        cart_dict = cart.model_dump()
+        cart_dict['updated_at'] = cart_dict['updated_at'].isoformat()
+        await db.carts.insert_one(cart_dict)
+        
+        wishlist = Wishlist(user_id=new_user.id)
+        wishlist_dict = wishlist.model_dump()
+        wishlist_dict['updated_at'] = wishlist_dict['updated_at'].isoformat()
+        await db.wishlists.insert_one(wishlist_dict)
+        
+        # Create JWT token
+        access_token = create_access_token(data={"sub": new_user.id, "email": new_user.email})
+        
+        # Create session
+        session = Session(
+            user_id=new_user.id,
+            session_token=access_token,
+            expires_at=datetime.now(timezone.utc) + timedelta(days=7)
+        )
+        session_dict = session.model_dump()
+        session_dict['expires_at'] = session_dict['expires_at'].isoformat()
+        session_dict['created_at'] = session_dict['created_at'].isoformat()
+        await db.sessions.insert_one(session_dict)
+        
+        # Set cookie
+        response.set_cookie(
+            key="session_token",
+            value=access_token,
+            httponly=True,
+            secure=True,
+            samesite="none",
+            max_age=7 * 24 * 60 * 60,
+            path="/"
+        )
+        
+        # Prepare user response (exclude password_hash)
+        user_response = {
+            "id": new_user.id,
+            "email": new_user.email,
+            "name": new_user.name,
+            "picture": new_user.picture,
+            "loyalty_points": new_user.loyalty_points
+        }
+        
+        return AuthResponse(success=True, user=user_response, message="Registration successful")
+    
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+@api_router.post("/auth/login", response_model=AuthResponse)
+async def login(request: LoginRequest, response: Response):
+    try:
+        # Find user by email
+        user = await db.users.find_one({"email": request.email})
+        if not user:
+            raise HTTPException(status_code=401, detail="Invalid email or password")
+        
+        # Check if user has password (not OAuth-only user)
+        if not user.get("password_hash"):
+            raise HTTPException(status_code=400, detail="Please use Google login for this account")
+        
+        # Verify password
+        if not verify_password(request.password, user["password_hash"]):
+            raise HTTPException(status_code=401, detail="Invalid email or password")
+        
+        # Create JWT token
+        access_token = create_access_token(data={"sub": user["id"], "email": user["email"]})
+        
+        # Create or update session
+        await db.sessions.delete_many({"user_id": user["id"]})  # Remove old sessions
+        session = Session(
+            user_id=user["id"],
+            session_token=access_token,
+            expires_at=datetime.now(timezone.utc) + timedelta(days=7)
+        )
+        session_dict = session.model_dump()
+        session_dict['expires_at'] = session_dict['expires_at'].isoformat()
+        session_dict['created_at'] = session_dict['created_at'].isoformat()
+        await db.sessions.insert_one(session_dict)
+        
+        # Set cookie
+        response.set_cookie(
+            key="session_token",
+            value=access_token,
+            httponly=True,
+            secure=True,
+            samesite="none",
+            max_age=7 * 24 * 60 * 60,
+            path="/"
+        )
+        
+        # Prepare user response (exclude password_hash)
+        user_response = {
+            "id": user["id"],
+            "email": user["email"],
+            "name": user["name"],
+            "picture": user.get("picture"),
+            "loyalty_points": user.get("loyalty_points", 0)
+        }
+        
+        return AuthResponse(success=True, user=user_response, message="Login successful")
+    
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
 # Products Routes
 @api_router.get("/products", response_model=List[Product])
 async def get_products(
