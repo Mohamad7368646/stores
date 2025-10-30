@@ -64,6 +64,18 @@ const ProductCard = ({ product, showBadge = false }) => {
           data-testid="product-card-image"
         />
         
+        {/* Badges */}
+        {showBadge && product.rating >= 4.8 && (
+          <div className="absolute top-3 left-3 bg-gradient-to-r from-yellow-400 to-orange-400 text-white px-3 py-1 rounded-full text-xs font-bold shadow-lg">
+            الأكثر مبيعاً
+          </div>
+        )}
+        {product.price < 70 && (
+          <div className="absolute top-3 left-3 bg-red-500 text-white px-3 py-1 rounded-full text-xs font-bold shadow-lg">
+            خصم
+          </div>
+        )}
+        
         {/* Quick Actions */}
         <div className={`absolute top-3 right-3 flex flex-col gap-2 transition-opacity duration-300 ${
           isHovered ? "opacity-100" : "opacity-0"
