@@ -35,6 +35,8 @@ class User(BaseModel):
     name: str
     picture: Optional[str] = None
     google_id: Optional[str] = None
+    password_hash: Optional[str] = None
+    loyalty_points: int = 0
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 class Session(BaseModel):
