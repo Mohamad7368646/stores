@@ -100,6 +100,21 @@ class Order(BaseModel):
     shipping_address: dict
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
+# Auth Request/Response Models
+class RegisterRequest(BaseModel):
+    email: EmailStr
+    password: str
+    name: str
+
+class LoginRequest(BaseModel):
+    email: EmailStr
+    password: str
+
+class AuthResponse(BaseModel):
+    success: bool
+    user: dict
+    message: Optional[str] = None
+
 # Auth Helper
 async def get_current_user(session_token: Optional[str] = Cookie(None)):
     if not session_token:
