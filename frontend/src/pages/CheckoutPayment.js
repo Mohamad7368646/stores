@@ -421,12 +421,19 @@ const CheckoutPayment = () => {
               </div>
 
               <Button
-                onClick={handleContinue}
+                onClick={handlePlaceOrder}
                 disabled={loading || !paymentMethod}
                 className=\"w-full bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white py-6 text-lg rounded-full mb-4\"
-                data-testid=\"continue-button\"
+                data-testid=\"place-order-button\"
               >
-                مراجعة الطلب
+                {loading ? (
+                  <span className=\"flex items-center justify-center gap-2\">
+                    <div className=\"animate-spin rounded-full h-5 w-5 border-b-2 border-white\"></div>
+                    جاري المعالجة...
+                  </span>
+                ) : (
+                  'إتمام الطلب'
+                )}
               </Button>
 
               <Link to=\"/checkout/shipping\">
