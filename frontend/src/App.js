@@ -13,6 +13,9 @@ import Wishlist from "@/pages/Wishlist";
 import Orders from "@/pages/Orders";
 import Profile from "@/pages/Profile";
 import AuthPage from "@/pages/AuthPage";
+import CheckoutShipping from "@/pages/CheckoutShipping";
+import CheckoutPayment from "@/pages/CheckoutPayment";
+import OrderSuccess from "@/pages/OrderSuccess";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
