@@ -101,6 +101,9 @@ function App() {
             <Route path="/wishlist" element={<Wishlist />} />
             <Route path="/orders" element={<Orders />} />
             <Route path="/profile" element={<Profile />} />
+            <Route path="/checkout/shipping" element={<CheckoutShipping />} />
+            <Route path="/checkout/payment" element={<CheckoutPayment />} />
+            <Route path="/order-success/:orderId" element={<OrderSuccess />} />
           </Routes>
         </BrowserRouter>
         <Toaster position="top-center" richColors />
