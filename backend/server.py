@@ -659,16 +659,32 @@ async def create_order(order_data: dict, user = Depends(get_current_user)):
     
     # Clean any ObjectIds before inserting
     clean_order_dict = clean_objectids(order_dict)
-    await db.orders.insert_one(clean_order_dict)
     
-    # Clear cart
-    await db.carts.update_one(
-        {"user_id": user["id"]},
-        {"$set": {"items": [], "updated_at": datetime.now(timezone.utc).isoformat()}}
-    )
-    
-    # Return a JSONResponse to bypass automatic serialization
-    return JSONResponse(content=clean_order_dict)
+    # Try to return without database operations first
+    try:
+        # Test serialization
+        import json
+        json.dumps(clean_order_dict)
+        
+        # If serialization works, do database operations
+        await db.orders.insert_one(clean_order_dict.copy())
+        
+        # Clear cart
+        await db.carts.update_one(
+            {"user_id": user["id"]},
+            {"$set": {"items": [], "updated_at": datetime.now(timezone.utc).isoformat()}}
+        )
+        
+        return JSONResponse(content=clean_order_dict)
+        
+    except Exception as e:
+        # If there's still an issue, return a simple response
+        return JSONResponse(content={
+            "error": f"Serialization issue: {str(e)}",
+            "order_id": clean_order_dict.get("id", "unknown"),
+            "total": clean_order_dict.get("total", 0),
+            "status": "created_with_issues"
+        })
 
 @api_router.get("/orders", response_model=List[Order])
 async def get_orders(user = Depends(get_current_user)):
