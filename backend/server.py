@@ -71,6 +71,7 @@ class Product(BaseModel):
     stock: int = 100
     rating: float = 4.5
     reviews_count: int = 0
+    discount: int = 0
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 class Category(BaseModel):
