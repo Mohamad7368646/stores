@@ -637,6 +637,7 @@ async def create_order(order_data: dict, user = Depends(get_current_user)):
         user_id=user["id"],
         items=order_items,
         total=total,
+        payment_method=order_data.get("payment_method", "card"),
         shipping_address=order_data.get("shipping_address", {})
     )
     
