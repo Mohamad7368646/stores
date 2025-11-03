@@ -13,11 +13,7 @@ import uuid
 from datetime import datetime, timezone, timedelta
 import requests
 from bson import ObjectId
-import pydantic
 from auth_utils import verify_password, get_password_hash, create_access_token
-
-# Configure Pydantic to handle ObjectId serialization
-pydantic.json.ENCODERS_BY_TYPE[ObjectId] = str
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
