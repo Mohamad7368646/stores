@@ -1,7 +1,7 @@
 import { useEffect, useState, useContext } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
-import { Heart, ShoppingCart, Search, User, Menu, X } from "lucide-react";
+import { Heart, ShoppingCart, Search, User, Menu, X, Percent } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { AuthContext } from "@/App";
