@@ -15,6 +15,17 @@ import requests
 from bson import ObjectId
 from auth_utils import verify_password, get_password_hash, create_access_token
 
+def clean_objectids(obj):
+    """Recursively convert ObjectIds to strings in a dictionary or list"""
+    if isinstance(obj, dict):
+        return {key: clean_objectids(value) for key, value in obj.items()}
+    elif isinstance(obj, list):
+        return [clean_objectids(item) for item in obj]
+    elif isinstance(obj, ObjectId):
+        return str(obj)
+    else:
+        return obj
+
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
