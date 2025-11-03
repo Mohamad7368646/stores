@@ -97,6 +97,7 @@ class Order(BaseModel):
     items: List[OrderItem]
     total: float
     status: str = "pending"
+    payment_method: Optional[str] = "card"
     shipping_address: dict
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
