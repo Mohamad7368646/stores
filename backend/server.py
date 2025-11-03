@@ -1,5 +1,6 @@
 from fastapi import FastAPI, APIRouter, HTTPException, Cookie, Response, Depends, Query
 from fastapi.responses import JSONResponse
+from fastapi.encoders import jsonable_encoder
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -11,7 +12,12 @@ from typing import List, Optional
 import uuid
 from datetime import datetime, timezone, timedelta
 import requests
+from bson import ObjectId
+import pydantic
 from auth_utils import verify_password, get_password_hash, create_access_token
+
+# Configure Pydantic to handle ObjectId serialization
+pydantic.json.ENCODERS_BY_TYPE[ObjectId] = str
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
