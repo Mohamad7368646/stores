@@ -1,9 +1,8 @@
 import { useEffect, useState, useContext } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
-import { Heart, ShoppingCart, Search, User, Menu, X, Percent } from "lucide-react";
+import { Heart, ShoppingCart, User, Menu, X, Percent } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { AuthContext } from "@/App";
 import ProductCard from "@/components/ProductCard";
 import HeroCarousel from "@/components/HeroCarousel";
@@ -13,6 +12,7 @@ import Testimonials from "@/components/Testimonials";
 import InstagramFeed from "@/components/InstagramFeed";
 import Newsletter from "@/components/Newsletter";
 import WhyChooseUs from "@/components/WhyChooseUs";
+import SearchBar from "@/components/SearchBar";
 
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
