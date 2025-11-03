@@ -656,7 +656,10 @@ async def create_order(order_data: dict, user = Depends(get_current_user)):
     
     order_dict = order.model_dump()
     order_dict['created_at'] = order_dict['created_at'].isoformat()
-    await db.orders.insert_one(order_dict)
+    
+    # Clean any ObjectIds before inserting
+    clean_order_dict = clean_objectids(order_dict)
+    await db.orders.insert_one(clean_order_dict)
     
     # Clear cart
     await db.carts.update_one(
@@ -664,7 +667,7 @@ async def create_order(order_data: dict, user = Depends(get_current_user)):
         {"$set": {"items": [], "updated_at": datetime.now(timezone.utc).isoformat()}}
     )
     
-    return jsonable_encoder(order_dict)
+    return clean_order_dict
 
 @api_router.get("/orders", response_model=List[Order])
 async def get_orders(user = Depends(get_current_user)):
