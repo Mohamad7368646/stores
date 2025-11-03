@@ -164,8 +164,8 @@ class BackendTester:
         """Test order creation with different payment methods"""
         print("\n=== Testing Order Creation with Payment Methods ===")
         
-        if not hasattr(self, 'cart_items') or not self.cart_items:
-            self.log_result("Order Creation", False, "No cart items available for order testing")
+        if not hasattr(self, 'test_products') or not self.test_products:
+            self.log_result("Order Creation", False, "No products available for order testing")
             return False
         
         # Test shipping address
@@ -181,8 +181,21 @@ class BackendTester:
         payment_methods = ['card', 'cod', 'paypal']
         orders_created = []
         
-        for payment_method in payment_methods:
+        for i, payment_method in enumerate(payment_methods):
             try:
+                # Add items to cart for each payment method test (since cart gets cleared after order)
+                if i > 0:  # Skip for first iteration as cart already has items
+                    for j, product in enumerate(self.test_products[:2]):  # Add 2 products
+                        cart_item = {
+                            "product_id": product["id"],
+                            "quantity": 1
+                        }
+                        add_response = self.session.post(f"{BACKEND_URL}/cart", json=cart_item)
+                        if add_response.status_code != 200:
+                            self.log_result(f"Re-add to Cart for {payment_method}", False, 
+                                          f"Failed to add items: {add_response.status_code}")
+                            continue
+                
                 order_data = {
                     "shipping_address": shipping_address,
                     "payment_method": payment_method
@@ -202,8 +215,15 @@ class BackendTester:
                         self.log_result(f"Create Order - {payment_method}", True, 
                                       f"Order created with ID: {order['id']}, Total: ${order['total']}")
                         
-                        # Note: payment_method is not in the current Order model
-                        if 'payment_method' not in order:
+                        # Check if payment_method is in the response
+                        if 'payment_method' in order:
+                            if order['payment_method'] == payment_method:
+                                self.log_result(f"Order Payment Method - {payment_method}", True, 
+                                              f"Payment method correctly set to {payment_method}")
+                            else:
+                                self.log_result(f"Order Payment Method - {payment_method}", False, 
+                                              f"Expected {payment_method}, got {order['payment_method']}")
+                        else:
                             self.log_result(f"Order Payment Method - {payment_method}", False, 
                                           "payment_method field missing from order response")
                     else:
