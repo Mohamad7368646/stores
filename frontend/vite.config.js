@@ -31,6 +31,11 @@ export default defineConfig({
     host: '0.0.0.0',
     port: 3000,
     strictPort: true,
+    allowedHosts: [
+      'shopchic-1.preview.emergentagent.com',
+      '.emergentagent.com',
+      'localhost',
+    ],
   },
   build: {
     outDir: 'build',
