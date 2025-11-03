@@ -111,16 +111,9 @@ const Home = () => {
           {/* Mobile Menu */}
           {mobileMenuOpen && (
             <div className="md:hidden py-4 border-t" data-testid="mobile-menu">
-              <form onSubmit={handleSearch} className="mb-4">
-                <Input
-                  type="text"
-                  placeholder="ابحثي عن المنتجات..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="rounded-full"
-                  data-testid="mobile-search-input"
-                />
-              </form>
+              <div className="mb-4">
+                <SearchBar />
+              </div>
               <nav className="flex flex-col gap-3">
                 <Link to="/products" className="text-gray-700 hover:text-pink-500" data-testid="mobile-nav-products">المنتجات</Link>
                 <Link to="/sales" className="text-pink-500 hover:text-pink-600 font-semibold flex items-center gap-1" data-testid="mobile-nav-sales">
