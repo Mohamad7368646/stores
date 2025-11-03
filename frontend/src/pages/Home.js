@@ -135,6 +135,10 @@ const Home = () => {
               </form>
               <nav className="flex flex-col gap-3">
                 <Link to="/products" className="text-gray-700 hover:text-pink-500" data-testid="mobile-nav-products">المنتجات</Link>
+                <Link to="/sales" className="text-pink-500 hover:text-pink-600 font-semibold flex items-center gap-1" data-testid="mobile-nav-sales">
+                  <Percent size={18} />
+                  التخفيضات
+                </Link>
                 {user ? (
                   <>
                     <Link to="/wishlist" className="text-gray-700 hover:text-pink-500" data-testid="mobile-nav-wishlist">المفضلة</Link>
