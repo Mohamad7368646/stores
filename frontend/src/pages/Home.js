@@ -70,19 +70,7 @@ const Home = () => {
             </Link>
 
             {/* Desktop Search */}
-            <form onSubmit={handleSearch} className="hidden md:flex flex-1 max-w-md mx-8">
-              <div className="relative w-full">
-                <Input
-                  type="text"
-                  placeholder="ابحثي عن المنتجات..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pl-10 rounded-full border-gray-300"
-                  data-testid="search-input"
-                />
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={20} />
-              </div>
-            </form>
+            <SearchBar className="hidden md:block flex-1 max-w-md mx-8" />
 
             {/* Desktop Nav */}
             <nav className="hidden md:flex items-center gap-6">
