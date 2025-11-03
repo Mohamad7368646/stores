@@ -5,7 +5,7 @@ import { Heart, ShoppingCart, User, Menu, X, CheckCircle, Package, MapPin, Credi
 import { Button } from "@/components/ui/button";
 import { AuthContext } from "@/App";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
 const OrderSuccess = () => {

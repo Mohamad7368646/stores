@@ -17,7 +17,7 @@ import CheckoutShipping from "@/pages/CheckoutShipping";
 import CheckoutPayment from "@/pages/CheckoutPayment";
 import OrderSuccess from "@/pages/OrderSuccess";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
 export const AuthContext = React.createContext();
