@@ -21,7 +21,6 @@ const Home = () => {
   const { user } = useContext(AuthContext);
   const [categories, setCategories] = useState([]);
   const [featuredProducts, setFeaturedProducts] = useState([]);
-  const [searchQuery, setSearchQuery] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -44,13 +43,6 @@ const Home = () => {
       setFeaturedProducts(response.data);
     } catch (error) {
       console.error("Error fetching products:", error);
-    }
-  };
-
-  const handleSearch = (e) => {
-    e.preventDefault();
-    if (searchQuery.trim()) {
-      window.location.href = `/products?search=${encodeURIComponent(searchQuery)}`;
     }
   };
 
