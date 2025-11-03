@@ -624,7 +624,7 @@ async def create_order(order_data: dict, user = Depends(get_current_user)):
         raise HTTPException(status_code=401, detail="Not authenticated")
     
     # Get cart items
-    cart = await db.carts.find_one({"user_id": user["id"]})
+    cart = await db.carts.find_one({"user_id": user["id"]}, {"_id": 0})
     if not cart or not cart.get("items"):
         raise HTTPException(status_code=400, detail="Cart is empty")
     
