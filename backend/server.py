@@ -657,7 +657,7 @@ async def create_order(order_data: dict, user = Depends(get_current_user)):
         {"$set": {"items": [], "updated_at": datetime.now(timezone.utc).isoformat()}}
     )
     
-    return order_dict
+    return jsonable_encoder(order_dict)
 
 @api_router.get("/orders", response_model=List[Order])
 async def get_orders(user = Depends(get_current_user)):
