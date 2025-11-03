@@ -87,6 +87,10 @@ const Home = () => {
             {/* Desktop Nav */}
             <nav className="hidden md:flex items-center gap-6">
               <Link to="/products" className="text-gray-700 hover:text-pink-500 transition-colors" data-testid="nav-products">المنتجات</Link>
+              <Link to="/sales" className="text-pink-500 hover:text-pink-600 font-semibold transition-colors flex items-center gap-1" data-testid="nav-sales">
+                <Percent size={18} />
+                التخفيضات
+              </Link>
               {user ? (
                 <>
                   <Link to="/wishlist" className="text-gray-700 hover:text-pink-500 transition-colors" data-testid="nav-wishlist">
