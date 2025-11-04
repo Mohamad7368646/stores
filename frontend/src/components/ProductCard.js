@@ -5,6 +5,7 @@ import { Heart, ShoppingCart, Star, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AuthContext } from "@/App";
 import { toast } from "sonner";
+import LazyImage from "@/components/LazyImage";
 
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
