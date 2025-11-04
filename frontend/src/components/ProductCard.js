@@ -114,20 +114,25 @@ const ProductCard = ({ product, showBadge = false, onQuickView }) => {
             onClick={addToCart}
             className="w-full bg-pink-500 hover:bg-pink-600 text-white rounded-full shadow-lg"
             data-testid="quick-add-cart"
+            aria-label="إضافة المنتج إلى السلة"
           >
             <ShoppingCart size={18} className="ml-2" />
             إضافة للسلة
           </Button>
         </div>
       </div>
+      </Link>
 
       <div className="p-4">
-        <h3 className="font-semibold text-lg mb-2 line-clamp-2" data-testid="product-card-name">
+        <h3 className="font-semibold text-lg mb-2 line-clamp-2" data-testid="product-card-name" itemProp="name">
           {product.name}
         </h3>
         
-        <div className="flex items-center gap-1 mb-2">
-          <div className="flex items-center">
+        <div className="flex items-center gap-1 mb-2" itemProp="aggregateRating" itemScope itemType="https://schema.org/AggregateRating">
+          <meta itemProp="ratingValue" content={product.rating} />
+          <meta itemProp="bestRating" content="5" />
+          <meta itemProp="reviewCount" content={product.reviews_count || 0} />
+          <div className="flex items-center" aria-label={`التقييم ${product.rating} من 5`}>
             {[...Array(5)].map((_, i) => (
               <Star
                 key={i}
