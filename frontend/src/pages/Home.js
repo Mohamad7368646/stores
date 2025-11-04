@@ -52,8 +52,29 @@ const Home = () => {
     window.location.href = `https://auth.emergentagent.com/?redirect=${encodeURIComponent(redirectUrl)}`;
   };
 
+  const organizationSchema = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "FEMME LUXE",
+    "url": "https://shopchic-1.preview.emergentagent.com",
+    "logo": "https://shopchic-1.preview.emergentagent.com/logo.png",
+    "description": "متجر المنتجات النسائية الفاخرة",
+    "sameAs": [
+      "https://facebook.com/femmeluxe",
+      "https://instagram.com/femmeluxe",
+      "https://twitter.com/femmeluxe"
+    ]
+  };
+
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-gray-50">
+      <SEO 
+        title="FEMME LUXE - متجر المنتجات النسائية الفاخرة | أزياء وإكسسوارات نسائية"
+        description="اكتشفي أحدث صيحات الموضة النسائية في FEMME LUXE. منتجات فاخرة، خصومات حصرية، شحن مجاني، ودفع آمن. تسوقي الآن!"
+        keywords="متجر نسائي, أزياء نسائية, ملابس نسائية فاخرة, إكسسوارات نسائية, مجوهرات, مكياج, تخفيضات, شحن مجاني, دفع آمن"
+        structuredData={organizationSchema}
+      />
+      
       {/* Header */}
       <header className="bg-white border-b sticky top-0 z-50 shadow-sm">
         <div className="container mx-auto px-4">
