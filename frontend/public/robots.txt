@@ -1,0 +1,14 @@
+# robots.txt for FEMME LUXE
+User-agent: *
+Allow: /
+Disallow: /checkout/
+Disallow: /profile
+Disallow: /orders
+Disallow: /wishlist
+Disallow: /cart
+
+# Sitemap
+Sitemap: https://shopchic-1.preview.emergentagent.com/sitemap.xml
+
+# Crawl-delay (optional - helps prevent server overload)
+Crawl-delay: 1
