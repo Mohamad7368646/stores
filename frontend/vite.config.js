@@ -39,5 +39,28 @@ export default defineConfig({
   },
   build: {
     outDir: 'build',
+    sourcemap: false,
+    minify: 'terser',
+    terserOptions: {
+      compress: {
+        drop_console: true,
+        drop_debugger: true,
+      },
+    },
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'react-vendor': ['react', 'react-dom', 'react-router-dom'],
+          'ui-vendor': ['@radix-ui/react-dialog', '@radix-ui/react-select', '@radix-ui/react-slot'],
+          'utils': ['axios', 'lucide-react'],
+        },
+      },
+    },
+    chunkSizeWarningLimit: 1000,
+  },
+  performance: {
+    hints: 'warning',
+    maxAssetSize: 512000,
+    maxEntrypointSize: 512000,
   },
 })
