@@ -194,7 +194,7 @@ const Home = () => {
       <BestSellers />
 
       {/* Featured Products */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-16 bg-gray-50" aria-label="المنتجات المميزة">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-12" style={{fontFamily: 'Playfair Display, serif'}} data-testid="featured-products-title">
             المنتجات المميزة
@@ -206,7 +206,7 @@ const Home = () => {
           </div>
           <div className="text-center mt-12">
             <Link to="/products">
-              <Button variant="outline" className="border-pink-500 text-pink-500 hover:bg-pink-50 rounded-full px-8 py-6 text-lg" data-testid="view-all-products-button">
+              <Button variant="outline" className="border-pink-500 text-pink-500 hover:bg-pink-50 rounded-full px-8 py-6 text-lg" data-testid="view-all-products-button" aria-label="عرض جميع المنتجات">
                 عرض جميع المنتجات
               </Button>
             </Link>
