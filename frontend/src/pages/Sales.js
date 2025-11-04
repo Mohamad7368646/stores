@@ -61,6 +61,12 @@ const Sales = () => {
 
   return (
     <div className="min-h-screen bg-gray-50">
+      <SEO 
+        title="التخفيضات الكبرى - خصومات تصل إلى 70% | FEMME LUXE"
+        description="تسوقي من مجموعة التخفيضات المميزة! خصومات هائلة تصل إلى 70% على منتجات نسائية فاخرة. عروض لفترة محدودة!"
+        keywords="تخفيضات, خصومات, عروض نسائية, تنزيلات, أسعار مخفضة, تخفيضات نهاية الموسم, عروض خاصة"
+      />
+      
       {/* Header */}
       <header className="bg-white border-b sticky top-0 z-50 shadow-sm">
         <div className="container mx-auto px-4">
