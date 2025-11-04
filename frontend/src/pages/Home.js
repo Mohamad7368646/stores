@@ -102,7 +102,7 @@ const Home = () => {
                   </Link>
                 </>
               ) : (
-                <Button onClick={handleLogin} className="bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white rounded-full px-6" data-testid="login-button">
+                <Button onClick={() => navigate('/auth')} className="bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white rounded-full px-6" data-testid="login-button">
                   تسجيل الدخول
                 </Button>
               )}
