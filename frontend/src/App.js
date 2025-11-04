@@ -92,25 +92,27 @@ function App() {
 
   return (
     <AuthContext.Provider value={{ user, setUser, logout }}>
-      <div className="App">
-        <BrowserRouter>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/auth" element={<AuthPage />} />
-            <Route path="/products" element={<Products />} />
-            <Route path="/products/:id" element={<ProductDetail />} />
-            <Route path="/sales" element={<Sales />} />
-            <Route path="/cart" element={<Cart />} />
-            <Route path="/wishlist" element={<Wishlist />} />
-            <Route path="/orders" element={<Orders />} />
-            <Route path="/profile" element={<Profile />} />
-            <Route path="/checkout/shipping" element={<CheckoutShipping />} />
-            <Route path="/checkout/payment" element={<CheckoutPayment />} />
-            <Route path="/order-success/:orderId" element={<OrderSuccess />} />
-          </Routes>
-        </BrowserRouter>
-        <Toaster position="top-center" richColors />
-      </div>
+      <HelmetProvider>
+        <div className="App">
+          <BrowserRouter>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/auth" element={<AuthPage />} />
+              <Route path="/products" element={<Products />} />
+              <Route path="/products/:id" element={<ProductDetail />} />
+              <Route path="/sales" element={<Sales />} />
+              <Route path="/cart" element={<Cart />} />
+              <Route path="/wishlist" element={<Wishlist />} />
+              <Route path="/orders" element={<Orders />} />
+              <Route path="/profile" element={<Profile />} />
+              <Route path="/checkout/shipping" element={<CheckoutShipping />} />
+              <Route path="/checkout/payment" element={<CheckoutPayment />} />
+              <Route path="/order-success/:orderId" element={<OrderSuccess />} />
+            </Routes>
+          </BrowserRouter>
+          <Toaster position="top-center" richColors />
+        </div>
+      </HelmetProvider>
     </AuthContext.Provider>
   );
 }
