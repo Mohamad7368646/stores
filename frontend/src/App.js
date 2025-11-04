@@ -13,7 +13,7 @@ import Cart from "@/pages/Cart";
 import Wishlist from "@/pages/Wishlist";
 import Orders from "@/pages/Orders";
 import Profile from "@/pages/Profile";
-import AuthPage from "@/pages/AuthPage";
+import CustomAuthPage from "@/pages/CustomAuthPage";
 import CheckoutShipping from "@/pages/CheckoutShipping";
 import CheckoutPayment from "@/pages/CheckoutPayment";
 import OrderSuccess from "@/pages/OrderSuccess";
