@@ -50,32 +50,36 @@ const ProductCard = ({ product, showBadge = false, onQuickView }) => {
   };
 
   return (
-    <Link
-      to={`/products/${product.id}`}
+    <article
       className="group bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       data-testid={`product-card-${product.id}`}
+      itemScope
+      itemType="https://schema.org/Product"
     >
-      <div className="relative aspect-square overflow-hidden bg-gray-100">
-        <img
-          src={product.images[0]}
-          alt={product.name}
-          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-          data-testid="product-card-image"
-        />
-        
-        {/* Badges */}
-        {showBadge && product.rating >= 4.8 && (
-          <div className="absolute top-3 left-3 bg-gradient-to-r from-yellow-400 to-orange-400 text-white px-3 py-1 rounded-full text-xs font-bold shadow-lg">
-            الأكثر مبيعاً
-          </div>
-        )}
-        {product.price < 70 && (
-          <div className="absolute top-3 left-3 bg-red-500 text-white px-3 py-1 rounded-full text-xs font-bold shadow-lg">
-            خصم
-          </div>
-        )}
+      <Link to={`/products/${product.id}`}>
+        <div className="relative aspect-square overflow-hidden bg-gray-100">
+          <LazyImage
+            src={product.images[0]}
+            alt={`${product.name} - صورة المنتج`}
+            width={400}
+            height={400}
+            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+            itemProp="image"
+          />
+          
+          {/* Badges */}
+          {showBadge && product.rating >= 4.8 && (
+            <span className="absolute top-3 left-3 bg-gradient-to-r from-yellow-400 to-orange-400 text-white px-3 py-1 rounded-full text-xs font-bold shadow-lg" aria-label="الأكثر مبيعاً">
+              الأكثر مبيعاً
+            </span>
+          )}
+          {product.discount > 0 && (
+            <span className="absolute top-3 left-3 bg-red-500 text-white px-3 py-1 rounded-full text-xs font-bold shadow-lg" aria-label={`خصم ${product.discount}%`}>
+              -{product.discount}%
+            </span>
+          )}
         
         {/* Quick Actions */}
         <div className={`absolute top-3 right-3 flex flex-col gap-2 transition-opacity duration-300 ${
