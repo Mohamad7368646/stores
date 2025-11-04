@@ -137,7 +137,7 @@ const Home = () => {
                     <Link to="/profile" className="text-gray-700 hover:text-pink-500" data-testid="mobile-nav-profile">حسابي</Link>
                   </>
                 ) : (
-                  <Button onClick={handleLogin} className="bg-gradient-to-r from-pink-500 to-purple-500 text-white rounded-full" data-testid="mobile-login-button">
+                  <Button onClick={() => navigate('/auth')} className="bg-gradient-to-r from-pink-500 to-purple-500 text-white rounded-full" data-testid="mobile-login-button">
                     تسجيل الدخول
                   </Button>
                 )}
