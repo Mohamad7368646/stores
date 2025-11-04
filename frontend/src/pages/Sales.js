@@ -5,6 +5,7 @@ import { Heart, ShoppingCart, User, Menu, X, Search, Percent, Clock, TrendingDow
 import { Button } from "@/components/ui/button";
 import { AuthContext } from "@/App";
 import ProductCard from "@/components/ProductCard";
+import SEO from "@/components/SEO";
 
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
