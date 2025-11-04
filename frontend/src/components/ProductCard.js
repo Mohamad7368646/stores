@@ -141,21 +141,24 @@ const ProductCard = ({ product, showBadge = false, onQuickView }) => {
               />
             ))}
           </div>
-          <span className="text-xs text-gray-600" data-testid="product-card-reviews">({product.reviews_count})</span>
+          <span className="text-xs text-gray-600" data-testid="product-card-reviews">({product.reviews_count || 0})</span>
         </div>
 
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between" itemProp="offers" itemScope itemType="https://schema.org/Offer">
+          <meta itemProp="priceCurrency" content="USD" />
+          <meta itemProp="price" content={product.price} />
+          <meta itemProp="availability" content={product.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock"} />
           <span className="text-2xl font-bold text-pink-500" data-testid="product-card-price">
             ${product.price}
           </span>
           {product.stock > 0 ? (
-            <span className="text-xs text-green-600" data-testid="product-card-stock">متوفر</span>
+            <span className="text-xs text-green-600" data-testid="product-card-stock" aria-label="متوفر في المخزون">متوفر</span>
           ) : (
-            <span className="text-xs text-red-600" data-testid="product-card-out-of-stock">نفذ من المخزون</span>
+            <span className="text-xs text-red-600" data-testid="product-card-out-of-stock" aria-label="نفذ من المخزون">نفذ من المخزون</span>
           )}
         </div>
       </div>
-    </Link>
+    </article>
   );
 };
 
