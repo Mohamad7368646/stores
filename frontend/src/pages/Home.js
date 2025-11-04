@@ -151,18 +151,20 @@ const Home = () => {
         </div>
       </header>
 
-      {/* Hero Carousel */}
-      <HeroCarousel />
+      {/* Main Content */}
+      <main>
+        {/* Hero Carousel */}
+        <HeroCarousel />
 
-      {/* Special Offers */}
-      <SpecialOffers />
+        {/* Special Offers */}
+        <SpecialOffers />
 
-      {/* Why Choose Us */}
-      <WhyChooseUs />
+        {/* Why Choose Us */}
+        <WhyChooseUs />
 
-      {/* Categories */}
-      <section className="py-16 bg-white">
-        <div className="container mx-auto px-4">
+        {/* Categories */}
+        <section className="py-16 bg-white" aria-label="تصنيفات المنتجات">
+          <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-12" style={{fontFamily: 'Playfair Display, serif'}} data-testid="categories-title">
             تسوقي حسب الفئة
           </h2>
