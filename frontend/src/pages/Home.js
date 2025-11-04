@@ -20,6 +20,7 @@ const API = `${BACKEND_URL}/api`;
 
 const Home = () => {
   const { user } = useContext(AuthContext);
+  const navigate = useNavigate();
   const [categories, setCategories] = useState([]);
   const [featuredProducts, setFeaturedProducts] = useState([]);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -45,11 +46,6 @@ const Home = () => {
     } catch (error) {
       console.error("Error fetching products:", error);
     }
-  };
-
-  const handleLogin = () => {
-    const redirectUrl = `${window.location.origin}/`;
-    window.location.href = `https://auth.emergentagent.com/?redirect=${encodeURIComponent(redirectUrl)}`;
   };
 
   const organizationSchema = {
