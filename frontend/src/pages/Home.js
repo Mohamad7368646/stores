@@ -13,6 +13,7 @@ import InstagramFeed from "@/components/InstagramFeed";
 import Newsletter from "@/components/Newsletter";
 import WhyChooseUs from "@/components/WhyChooseUs";
 import SearchBar from "@/components/SearchBar";
+import SEO from "@/components/SEO";
 
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
